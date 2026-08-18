@@ -1,0 +1,2 @@
+3acf811bbafb47ff7f73d2533b890bb765a3c6adf7f1a05fa34deff5b9e3eeb9  custom/ploopy_nano2_rev2_003_1200cpi_via_v0.1.0.uf2
+74d50946490a1b69aaebb4c83b6537020721a2ecfe3b06df0b7357491a39f2c9  stock/nano2_natural_dragscroll_toggle_stock.uf2
