@@ -11,7 +11,7 @@ Custom QMK firmware for a Ploopy Nano 2 `rev2_003`, with:
 
 The current release number is stored in [`VERSION`](VERSION), and the current CPI is stored in `NANO2_TARGET_CPI` in [`keymap/custom_via/config.h`](keymap/custom_via/config.h). These are the authoritative values; release documents do not duplicate them.
 
-The firmware has compiled reproducibly and passed static UF2, checksum, CPI-table, keycode, and VIA-module checks. It has **not yet been flashed to hardware**. The first hardware-validated version should be tagged `v1.0.0` only after completing [the release checklist](docs/RELEASE_CHECKLIST.md).
+The firmware has compiled reproducibly and passed static UF2, checksum, CPI-table, keycode, and VIA-module checks. Version 0.2.0 has also passed an initial hardware-use test: it flashed successfully, produced working pointer movement, and provided useful whole-slide-image panning at 600 CPI. Extended motion testing, VIA, persistence, bootloader recovery, and stock rollback remain open. See the [hardware test log](docs/HARDWARE_TESTING.md). The first fully hardware-validated version should be tagged `v1.0.0` only after completing [the release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Firmware files
 
@@ -32,7 +32,7 @@ The detailed implementation analysis and rationale for the safe fixed-CPI overri
 firmware/       Versioned custom UF2, official rollback UF2, and hashes
 keymap/         Complete QMK keymap source added by this project
 via/            Ploopy Nano 2 VIA device definition
-docs/           Flashing, implementation notes, build evidence, checklist
+docs/           Flashing, implementation notes, build evidence, test log, checklist
 scripts/        Reproducible build and integrity verification
 qmk-source.env  Pinned QMK repository, branch, commit, keyboard, and keymap
 VERSION         Firmware-project version

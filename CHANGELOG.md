@@ -11,10 +11,15 @@ This project follows [Semantic Versioning](https://semver.org/). Versions below 
 - Made `NANO2_TARGET_CPI` in `config.h` the single CPI source used by both QMK and the generated UF2 filename.
 - Added build-time validation for a missing, malformed, or out-of-range target CPI.
 
+### Post-release hardware observation
+
+- The 600-CPI UF2 flashed, booted, and provided working pointer movement.
+- With the existing Windows pointer speed of 12 and Enhanced Pointer Precision enabled, 600 CPI felt slow for ordinary desktop navigation but approximately right for whole-slide-image panning.
+- The target remains 600 CPI while extended testing continues.
+
 ### Known limitations
 
-- The 600-CPI firmware has not yet been flashed or tested on physical hardware.
-- Live VIA behavior, button-held boot entry, pointer feel, and rollback remain to be verified.
+- Extended motion quality, live VIA behavior, mapping persistence, button-held boot entry as a recovery test, and stock rollback remain to be verified.
 
 ## [0.1.0] - 2026-08-18
 

@@ -6,18 +6,18 @@ Complete these checks before promoting the project from `v0.x` to `v1.0.0`.
 
 - [ ] Confirm the device is a Ploopy Nano 2 appropriate for the `rev2_003` QMK target.
 - [ ] Confirm the stock firmware currently provides pointer movement.
-- [ ] Confirm the stock UF2 is available on another local drive or computer.
+- [x] Confirm the stock UF2 is available on another local drive or computer.
 - [ ] Confirm holding the physical button during plug-in exposes `RPI-RP2`.
 
 ## Custom firmware
 
-- [ ] Verify `firmware/SHA256SUMS.txt` before flashing.
-- [ ] Flash the version-matched custom UF2.
-- [ ] Confirm the Nano 2 enumerates normally after automatic reboot.
+- [x] Verify `firmware/SHA256SUMS.txt` before flashing.
+- [x] Flash the version-matched custom UF2.
+- [x] Confirm the Nano 2 enumerates normally after automatic reboot.
 - [ ] Confirm smooth X and Y pointer movement without stalls or inversion.
 - [ ] Confirm the physical button produces a normal left click.
-- [ ] Confirm the configured CPI provides controlled whole-slide-image panning with the existing preferred Windows mouse settings.
-- [ ] Confirm the traditional mouse still behaves as expected because no global Windows setting was changed.
+- [x] Confirm the configured CPI provides controlled whole-slide-image panning with the existing preferred Windows mouse settings.
+- [x] Confirm the traditional mouse remains unaffected because no global Windows setting was changed.
 
 ## VIA and persistence
 
