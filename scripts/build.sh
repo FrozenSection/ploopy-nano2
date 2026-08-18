@@ -3,14 +3,15 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source "${repo_root}/qmk-source.env"
+source "${repo_root}/scripts/firmware_metadata.sh"
+nano2_load_firmware_metadata "${repo_root}"
 
 build_root="${PLOOPY_BUILD_ROOT:-${repo_root}/.build}"
 qmk_dir="${build_root}/qmk_firmware"
-keymap_source="${repo_root}/keymap/${QMK_KEYMAP}"
+keymap_source="${NANO2_KEYMAP_SOURCE}"
 keymap_target="${qmk_dir}/keyboards/ploopyco/nano_2/keymaps/${QMK_KEYMAP}"
-version="$(tr -d '[:space:]' < "${repo_root}/VERSION")"
-firmware_name="ploopy_nano2_rev2_003_1200cpi_via_v${version}.uf2"
+target_cpi="${NANO2_TARGET_CPI}"
+firmware_name="${NANO2_FIRMWARE_NAME}"
 
 for required_command in git qmk arm-none-eabi-gcc rsync shasum; do
     if ! command -v "${required_command}" >/dev/null 2>&1; then
@@ -24,7 +25,9 @@ if [[ ! -d "${qmk_dir}/.git" ]]; then
     git clone --filter=blob:none "${QMK_REPOSITORY}" "${qmk_dir}"
 fi
 
-git -C "${qmk_dir}" fetch --filter=blob:none origin "${QMK_BRANCH}"
+if ! git -C "${qmk_dir}" cat-file -e "${QMK_COMMIT}^{commit}" 2>/dev/null; then
+    git -C "${qmk_dir}" fetch --filter=blob:none "${QMK_REPOSITORY}" "${QMK_BRANCH}"
+fi
 git -C "${qmk_dir}" checkout --detach "${QMK_COMMIT}"
 git -C "${qmk_dir}" submodule update --init --recursive
 
@@ -47,3 +50,4 @@ cp "${generated_uf2}" "${destination_dir}/${firmware_name}"
 )
 
 echo "Built firmware/custom/${firmware_name}"
+echo "Target CPI: ${target_cpi}"

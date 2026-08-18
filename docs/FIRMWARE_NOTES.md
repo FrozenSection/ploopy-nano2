@@ -6,7 +6,7 @@
 - Branch: `ploopyco/nano-2`
 - Commit: `a9b0289b65b8cf0a6943fba8e34c99c7d49e1eea`
 - Keyboard: `ploopyco/nano_2/rev2_003`
-- Custom keymap: `lower_cpi_1200_via`
+- Custom keymap: `custom_via`
 
 The current QMK path uses `nano_2`. Ploopy's separate Nano 2 programming page still contains the obsolete path `ploopyco/nano-2-trackball/rev2_003`.
 
@@ -26,9 +26,9 @@ The checked source and official shipping `nano2_natural_dragscroll_toggle.uf2` c
 
 The compiled reset default is index `1`, or 900 CPI. The shared Ploopy readme still describes an older `{1200, 1600, 2400}` table and 1600 default; that text is stale. Ordinary UF2 flashing does not normally erase the stored index, so the current sensitivity of an individual device cannot be inferred from the compiled reset default alone.
 
-## Why the override repeats 1200 five times
+## Why the override repeats the target five times
 
-A one-entry `{1200}` array looks cleaner but is unsafe when EEPROM is preserved. The checked code validates an existing index with:
+A one-entry array looks cleaner but is unsafe when EEPROM is preserved. The checked code validates an existing index with:
 
 ```c
 if (keyboard_config.dpi_config > DPI_OPTION_SIZE) {
@@ -41,22 +41,23 @@ The comparison should be `>=`. With a one-entry array, a normal stored index of 
 This keymap instead uses:
 
 ```c
-#define PLOOPY_DPI_OPTIONS { 1200, 1200, 1200, 1200, 1200 }
+#define NANO2_TARGET_CPI <target>
+#define PLOOPY_DPI_OPTIONS { NANO2_TARGET_CPI, NANO2_TARGET_CPI, NANO2_TARGET_CPI, NANO2_TARGET_CPI, NANO2_TARGET_CPI }
 #define PLOOPY_DPI_DEFAULT 0
 ```
 
-All five valid stock indices remain in bounds and resolve to 1200 CPI. No shared QMK source or existing EEPROM setting needs to be modified.
+All five valid stock indices remain in bounds and resolve to the configured target. No shared QMK source or existing EEPROM setting needs to be modified. `scripts/build.sh` reads `NANO2_TARGET_CPI` directly when naming the UF2, so changing the CPI cannot leave a stale CPI label on a newly built file.
 
-## Is 1200 CPI defensible?
+## Sensor range and axis quantization
 
-Yes. It is already one of Ploopy's stock options and is inside the PAW3222 driver's accepted 480–4020 range.
+The build script accepts the PAW3222 driver's 480–4020 CPI range. A target should still be selected and evaluated for its intended use rather than assumed to be useful merely because the sensor accepts it.
 
 The driver quantizes the axes separately:
 
-- X uses 30-CPI steps, yielding exactly 1200 CPI.
-- Y uses 29-CPI steps, yielding approximately 1189 CPI.
+- X uses 30-CPI steps.
+- Y uses 29-CPI steps.
 
-The approximately 0.9% difference is inherent to the current QMK PAW3222 calculation, not the custom keymap.
+For the v0.2.0 target of 600 CPI, those calculations yield 600 CPI on X and 609 CPI on Y. The 1.5% difference is inherent to the current QMK PAW3222 calculation, not the custom keymap.
 
 ## VIA and button behavior
 
@@ -75,4 +76,4 @@ This matters only if `Drag Scroll` is assigned to the physical button in VIA. Wi
 
 ## Scope of changes
 
-Only `keymap/lower_cpi_1200_via/` was added. No sensor driver, shared Ploopy code, hardware definition, bootloader code, USB VID/PID, or QMK core file was modified.
+Only `keymap/custom_via/` is copied into the pinned QMK tree. No sensor driver, shared Ploopy code, hardware definition, bootloader code, USB VID/PID, or QMK core file is modified.

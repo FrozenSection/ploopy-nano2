@@ -14,7 +14,7 @@ The custom UF2 replaces the Nano 2 application firmware; it does not coexist wit
 1. Unplug the Nano 2.
 2. Hold its physical button while plugging it into the Mac.
 3. Release the button when the RP2040 mass-storage volume appears. It is normally named `RPI-RP2`.
-4. Copy `firmware/custom/ploopy_nano2_rev2_003_1200cpi_via_v0.1.0.uf2` onto `RPI-RP2`.
+4. In `firmware/custom/`, identify the CPI- and version-matched UF2 printed by the build script. Confirm that its version matches `VERSION`, then copy it onto `RPI-RP2`.
 5. The volume should disappear automatically and the Nano 2 should reboot.
 6. Verify pointer movement and left click before changing anything in VIA.
 7. If VIA needs the device definition, load `via/nano2.json`, authorize the device, and confirm `Mouse Btn1`.

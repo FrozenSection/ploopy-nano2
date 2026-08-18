@@ -16,7 +16,8 @@ Complete these checks before promoting the project from `v0.x` to `v1.0.0`.
 - [ ] Confirm the Nano 2 enumerates normally after automatic reboot.
 - [ ] Confirm smooth X and Y pointer movement without stalls or inversion.
 - [ ] Confirm the physical button produces a normal left click.
-- [ ] Confirm the lower sensitivity is useful at normal macOS pointer settings.
+- [ ] Confirm the configured CPI provides controlled whole-slide-image panning with the existing preferred Windows mouse settings.
+- [ ] Confirm the traditional mouse still behaves as expected because no global Windows setting was changed.
 
 ## VIA and persistence
 

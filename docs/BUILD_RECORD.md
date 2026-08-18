@@ -17,27 +17,32 @@
 Build command:
 
 ```sh
-qmk compile -kb ploopyco/nano_2/rev2_003 -km lower_cpi_1200_via
+qmk compile -kb ploopyco/nano_2/rev2_003 -km custom_via
 ```
 
-## Completed checks
+## v0.2.0 completed checks
 
 - An untouched vendor-default keymap compiled successfully before customization.
 - The custom keymap compiled successfully with no source warnings or errors.
 - The build included QMK `raw_hid`, `dynamic_keymap`, and `via` modules.
-- The linked `dpi_array` is 10 bytes containing five little-endian 1200 values.
+- The linked `dpi_array` is 10 bytes containing five little-endian 600 values (`58 02` repeated five times).
 - The compiled default keycode is `0x00D1`, QMK's `MS_BTN1`.
 - UF2 family ID is `0xE48BFF56` (RP2040), targeting `0x10000000`.
-- Two clean custom builds were byte-for-byte identical.
+- Two consecutive v0.2.0 builds were byte-for-byte identical.
 
-## Supplied files
+## Supplied v0.2.0 custom UF2
 
-Custom UF2:
+- Filename: `ploopy_nano2_rev2_003_600cpi_via_v0.2.0.uf2`
+- Size: 81,920 bytes
+- SHA-256: `b65f18abe86b85ec61f032e246732914a0f0be0c38c7746dd402246eade94a9a`
 
+## Preserved v0.1.0 custom UF2
+
+- Filename: `ploopy_nano2_rev2_003_1200cpi_via_v0.1.0.uf2`
 - Size: 81,920 bytes
 - SHA-256: `3acf811bbafb47ff7f73d2533b890bb765a3c6adf7f1a05fa34deff5b9e3eeb9`
 
-Official Ploopy rollback UF2:
+## Official Ploopy rollback UF2
 
 - Original repository name: `nano2_natural_dragscroll_toggle.uf2`
 - Size: 93,696 bytes

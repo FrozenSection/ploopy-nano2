@@ -3,6 +3,15 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "${repo_root}/scripts/firmware_metadata.sh"
+nano2_load_firmware_metadata "${repo_root}"
+
+expected_firmware="${repo_root}/firmware/custom/${NANO2_FIRMWARE_NAME}"
+if [[ ! -f "${expected_firmware}" ]]; then
+    echo "Current release firmware is missing: ${expected_firmware}" >&2
+    echo "Run ./scripts/build.sh before verification." >&2
+    exit 1
+fi
 
 (
     cd "${repo_root}/firmware"
@@ -19,3 +28,4 @@ python3 "${repo_root}/scripts/verify_uf2.py" \
 
 python3 -m json.tool "${repo_root}/via/nano2.json" >/dev/null
 echo "VIA JSON: valid"
+echo "Current release: ${NANO2_FIRMWARE_NAME}"

@@ -2,20 +2,20 @@
 
 Custom QMK firmware for a Ploopy Nano 2 `rev2_003`, with:
 
-- requested 1200 CPI sensitivity;
+- device-level sensitivity tuned for controlled whole-slide-image panning;
 - VIA support;
 - left click as the compiled button default; and
 - Ploopy's natural/toggle drag-scroll behavior if `Drag Scroll` is later assigned in VIA.
 
 ## Release status
 
-Current version: **v0.1.0**
+The current release number is stored in [`VERSION`](VERSION), and the current CPI is stored in `NANO2_TARGET_CPI` in [`keymap/custom_via/config.h`](keymap/custom_via/config.h). These are the authoritative values; release documents do not duplicate them.
 
 The firmware has compiled reproducibly and passed static UF2, checksum, CPI-table, keycode, and VIA-module checks. It has **not yet been flashed to hardware**. The first hardware-validated version should be tagged `v1.0.0` only after completing [the release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Firmware files
 
-- Custom: [`firmware/custom/ploopy_nano2_rev2_003_1200cpi_via_v0.1.0.uf2`](firmware/custom/ploopy_nano2_rev2_003_1200cpi_via_v0.1.0.uf2)
+- Custom builds: [`firmware/custom/`](firmware/custom/). Use the CPI- and version-matched file printed by `scripts/build.sh`.
 - Official Ploopy rollback: [`firmware/stock/nano2_natural_dragscroll_toggle_stock.uf2`](firmware/stock/nano2_natural_dragscroll_toggle_stock.uf2)
 
 See [flashing and rollback instructions](docs/FLASHING.md) before using either file.
@@ -24,7 +24,7 @@ See [flashing and rollback instructions](docs/FLASHING.md) before using either f
 
 The shipping UF2 does not have a clean-reset default of 1600 CPI. The checked source and shipping binary contain `{600, 900, 1200, 1600, 2400}`, with compiled default index `1`, or **900 CPI**. A particular device can still be operating at another value because QMK stores the selected index in emulated EEPROM.
 
-The detailed implementation analysis and rationale for the safe 1200-CPI override are in [firmware notes](docs/FIRMWARE_NOTES.md).
+The detailed implementation analysis and rationale for the safe fixed-CPI override are in [firmware notes](docs/FIRMWARE_NOTES.md).
 
 ## Repository layout
 
@@ -53,11 +53,12 @@ The original supplied binary was built on Apple silicon with QMK CLI 1.1.8 and A
 
 ## Future change workflow
 
-1. Edit the files under `keymap/lower_cpi_1200_via/`.
-2. Update `VERSION` and `CHANGELOG.md` when the change warrants a release.
-3. Run `./scripts/build.sh` and `./scripts/verify.sh`.
-4. Test on the Nano 2, including normal bootloader entry and stock rollback.
-5. Commit the source and generated UF2 together, then create a matching Git tag.
+1. Change only `NANO2_TARGET_CPI` in `keymap/custom_via/config.h` for a different sensitivity.
+2. Update `VERSION` and `CHANGELOG.md` for the new release.
+3. Run `./scripts/build.sh`; it reads the CPI definition and names the UF2 automatically.
+4. Run `./scripts/verify.sh`.
+5. Test on the Nano 2, including normal bootloader entry and stock rollback.
+6. Commit the source and generated UF2 together, then create a matching Git tag.
 
 ## License
 
